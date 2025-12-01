@@ -15,10 +15,9 @@ $config_tables = [
         'title' => 'Users',
         'pk'    => 'id_user',
         'fields'=> [
-            'nim'             => ['label' => 'NIM',              'type' => 'text'],
-            'nama_lengkap'    => ['label' => 'Nama Lengkap',    'type' => 'text'],
-            'foto_profil'     => ['label' => 'Foto Profil',     'type' => 'file'],
-            'foto_background' => ['label' => 'Foto Background', 'type' => 'file'],
+            'nim'          => ['label' => 'NIM',           'type' => 'text'],
+            'nama_lengkap' => ['label' => 'Nama Lengkap', 'type' => 'text'],
+            'foto_profil'  => ['label' => 'Foto Profil',  'type' => 'file'],
         ]
     ],
     'tbl_biodata' => [
@@ -47,7 +46,6 @@ $config_tables = [
             'nim'   => ['label' => 'NIM',   'type' => 'text'],
             'judul' => ['label' => 'Judul', 'type' => 'text'],
             'isi'   => ['label' => 'Isi',   'type' => 'textarea'],
-            'foto'  => ['label' => 'Nama File Foto', 'type' => 'text'],
         ]
     ],
     'tbl_keahlian' => [
@@ -59,53 +57,26 @@ $config_tables = [
             'isi'   => ['label' => 'Isi',   'type' => 'textarea'],
         ]
     ],
-    'tbl_konten' => [
-        'title' => 'Konten',
-        'pk'    => 'id_konten',
-        'fields'=> [
-            'nim'   => ['label' => 'NIM',   'type' => 'text'],
-            'judul' => ['label' => 'Judul', 'type' => 'text'],
-            'isi'   => ['label' => 'Isi',   'type' => 'textarea'],
-            'foto'  => ['label' => 'Nama File Foto', 'type' => 'text'],
-        ]
-    ],
     'tbl_aside' => [
-        'title' => 'Aside (Hobi / Lagu)',
+        'title' => 'Aside (Hobi)',
         'pk'    => 'id_aside',
         'fields'=> [
             'nim'           => ['label' => 'NIM',           'type' => 'text'],
-            'foto'          => ['label' => 'Nama File Foto','type' => 'text'],
             'nama_kegiatan' => ['label' => 'Nama Kegiatan', 'type' => 'text'],
-            'judul_lagu'    => ['label' => 'Judul Lagu',    'type' => 'text'],
-            'keterangan'    => ['label' => 'Keterangan',    'type' => 'text'],
-            'lagu'          => ['label' => 'Nama File Lagu','type' => 'text'],
         ]
     ],
     'tbl_footer' => [
-        'title' => 'Footer',
-        'pk'    => 'id_footer',
-        'fields'=> [
-            'nim'       => ['label' => 'NIM',       'type' => 'text'],
-            'linkedin'  => ['label' => 'Link LinkedIn',  'type' => 'text'],
-            'spotify'   => ['label' => 'Link Spotify',   'type' => 'text'],
-            'instagram' => ['label' => 'Link Instagram', 'type' => 'text'],
-            'copyright' => ['label' => 'Copyright',      'type' => 'text'],
-            'quote'     => ['label' => 'Quote',          'type' => 'textarea'],
-        ]
-    ],
-    'tbl_nav_profile' => [
-        'title' => 'Nav Profile',
-        'pk'    => 'id_nav',
-        'fields'=> [
-            'nim'   => ['label' => 'NIM',   'type' => 'text'],
-            'menu'  => ['label' => 'Nama Menu',  'type' => 'text'],
-            'aktif' => [
-                'label'   => 'Aktif?',
-                'type'    => 'select',
-                'options' => ['1' => 'Aktif', '0' => 'Tidak Aktif']
-            ],
-        ]
-    ],
+    'title' => 'Footer',
+    'pk'    => 'id_footer',
+    'fields'=> [
+        'nim'       => ['label' => 'NIM',             'type' => 'text'],
+        'instagram' => ['label' => 'Link Instagram',  'type' => 'text'],
+        'spotify'   => ['label' => 'Link YouTube',    'type' => 'text'],
+        // kolom 'linkedin' di database diabaikan (tidak dipakai)
+        'copyright' => ['label' => 'Copyright (mis. 2025 Nama)', 'type' => 'text'],
+        'quote'     => ['label' => 'Quote',           'type' => 'textarea'],
+    ]
+],
 ];
 
 // tabel aktif
@@ -226,15 +197,15 @@ $data_result = $DB->query("SELECT * FROM $tabel_aktif ORDER BY $primaryKey ASC")
 <div class="page-container">
 
     <!-- HEADER SAMA STYLE, TULISAN ADMIN -->
-    <header>
-        <div class="header-content">
-            <img src="laurensius.png" alt="Admin" class="header-profile-pic">
-            <div class="header-text">
-                <h1>Admin Panel</h1>
-                <p>Kelola data profil mahasiswa</p>
-            </div>
+<header>
+    <div class="header-content">
+        <div class="header-text">
+            <h1>Admin Panel</h1>
+            <p>Kelola data profil mahasiswa</p>
         </div>
-    </header>
+    </div>
+</header>
+
 
     <main class="main-content">
 

@@ -228,14 +228,59 @@ footer {
 .footer-content {
     max-width: 1280px;
     margin: 0 auto;
-    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+/* ikon sosmed */
+.footer-social {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.footer-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #1f2125;
+    color: var(--text-light);
+    text-decoration: none;
+    box-shadow: 0 0 0 1px var(--border-color);
+    transition: background 0.2s, transform 0.1s, box-shadow 0.2s, color 0.2s;
+}
+
+.footer-icon:hover {
+    background-color: var(--primary-color);
+    color: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 0 12px var(--glow-color);
+}
+
+/* teks copyright */
+.footer-copy {
     font-size: 0.8rem;
     color: var(--text-secondary);
 }
 
-.footer-content a {
-    color: var(--primary-color);
+/* layar kecil: center semua */
+@media (max-width: 600px) {
+    .footer-content {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .footer-social {
+        justify-content: center;
+    }
 }
+
 
 /* ==========================
    KONTEN KHUSUS PROFIL

@@ -2,18 +2,80 @@
 // KONEKSI
 include 'koneksi.php';
 
-// 1. Tentukan NIM aktif
+// 1. Cek user pertama di database
+$resDefault = $DB->query("SELECT nim, nama_lengkap FROM tbl_users ORDER BY id_user ASC LIMIT 1");
+$rowDefault = $resDefault ? $resDefault->fetch_assoc() : null;
+
+// JIKA BELUM ADA USER SAMA SEKALI
+if (!$rowDefault) {
+    ?>
+    <!DOCTYPE html>
+    <html lang="id">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Profil Mahasiswa | Belum Ada Data</title>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Lato:wght@900&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+        <link rel="stylesheet" href="styles.css">
+    </head>
+    <body>
+    <div class="\">
+
+        <!-- HEADER SAMA SEPERTI BIASA -->
+        <header>
+            <div class="header-content">
+                <img src="laurensius.png" alt="Foto Profil" class="header-profile-pic">
+                <div class="header-text">
+                    <h1>My Profile!</h1>
+                    <p>Belum ada profil yang terdaftar</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- KONTEN KOSONG (EMPTY STATE) -->
+        <main class="main-content">
+            <div class="empty-state-wrapper">
+                <div class="empty-state">
+                    <h2>Belum ada data user</h2>
+                    <p>
+                        Untuk melihat halaman profil, tambahkan dulu minimal satu user
+                        melalui halaman Admin.
+                    </p>
+                    <div class="empty-state-actions">
+                        <a href="admin_profile.php?tabel=tbl_users" class="btn-primary">
+                            <i class="fa-solid fa-user-plus"></i>
+                            Buka Halaman Admin
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="footer-content">
+                <div class="footer-copy">
+                    &copy; <?= date('Y'); ?> Sistem Profil Mahasiswa
+                </div>
+            </div>
+        </footer>
+    </div>
+    </body>
+    </html>
+    <?php
+    exit;
+}
+
+// JIKA SUDAH ADA USER, LANJUT SEPERTI BIASA
 if (isset($_GET['nim'])) {
     $nim = $DB->real_escape_string($_GET['nim']);
 } else {
-    $resDefault = $DB->query("SELECT nim FROM tbl_users ORDER BY id_user ASC LIMIT 1");
-    $rowDefault = $resDefault ? $resDefault->fetch_assoc() : null;
-    $nim = $rowDefault['nim'] ?? '';
+    $nim = $rowDefault['nim'];
 }
 
-if ($nim === '') {
-    die("Belum ada data user di database.");
-}
 
 // 2. Ambil data user utama
 $sqlUser = "SELECT * FROM tbl_users WHERE nim = '$nim' LIMIT 1";
@@ -196,25 +258,42 @@ $list_users  = $DB->query("SELECT nim, nama_lengkap FROM tbl_users ORDER BY id_u
 
     <!-- FOOTER (100% di semua device) -->
     <footer>
-        <div class="footer-content">
-            <?php if($footer_data): ?>
-                <div>
-                    <?php if(!empty($footer_data['instagram'])): ?>
-                        Instagram: <a href="<?= htmlspecialchars($footer_data['instagram']); ?>" target="_blank"><?= htmlspecialchars($footer_data['instagram']); ?></a> |
-                    <?php endif; ?>
-                    <?php if(!empty($footer_data['spotify'])): ?>
-                        Spotify: <a href="<?= htmlspecialchars($footer_data['spotify']); ?>" target="_blank"><?= htmlspecialchars($footer_data['spotify']); ?></a> |
-                    <?php endif; ?>
-                    <?php if(!empty($footer_data['linkedin'])): ?>
-                        LinkedIn: <a href="<?= htmlspecialchars($footer_data['linkedin']); ?>" target="_blank"><?= htmlspecialchars($footer_data['linkedin']); ?></a>
-                    <?php endif; ?>
-                </div>
-                <div><?= htmlspecialchars($footer_data['copyright'] ?? ''); ?></div>
-            <?php else: ?>
-                <div>&copy; <?= date('Y'); ?> Sistem Profil Mahasiswa</div>
-            <?php endif; ?>
-        </div>
-    </footer>
+    <div class="footer-content">
+        <?php if ($footer_data): ?>
+            <div class="footer-social">
+                <?php if (!empty($footer_data['instagram'])): ?>
+                    <a href="<?= htmlspecialchars($footer_data['instagram']); ?>"
+                       class="footer-icon"
+                       target="_blank"
+                       aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                <?php endif; ?>
+
+                <?php if (!empty($footer_data['spotify'])): ?>
+                    <!-- spotify kita gunakan sebagai link YouTube -->
+                    <a href="<?= htmlspecialchars($footer_data['spotify']); ?>"
+                       class="footer-icon"
+                       target="_blank"
+                       aria-label="YouTube">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+                <?php endif; ?>
+            </div>
+
+            <div class="footer-copy">
+                <?= !empty($footer_data['copyright'])
+                    ? htmlspecialchars($footer_data['copyright'])
+                    : '&copy; ' . date('Y') . ' Sistem Profil Mahasiswa'; ?>
+            </div>
+        <?php else: ?>
+            <div class="footer-copy">
+                &copy; <?= date('Y'); ?> Sistem Profil Mahasiswa
+            </div>
+        <?php endif; ?>
+    </div>
+</footer>
+
 
 </div>
 
